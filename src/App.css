@@ -1,0 +1,891 @@
+/* App.css - Layout Definitivo */
+:root {
+  --sidebar-width: 250px;
+  --sidebar-collapsed-width: 70px;
+  --header-height: 60px;
+  --primary: #0d47a1;
+  --bg-light: #f4f6f8;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: var(--bg-light);
+  height: 100vh;
+  overflow: hidden; /* Scroll manejado internamente */
+}
+
+/* --- CONTENEDOR PRINCIPAL --- */
+.app-container {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+  position: relative;
+}
+
+/* --- SIDEBAR (MENÚ LATERAL) --- */
+.sidebar {
+  width: var(--sidebar-width);
+  background-color: var(--primary);
+  color: white;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  transition: width 0.3s ease;
+  z-index: 100;
+  position: relative;
+  white-space: nowrap;
+  flex-shrink: 0;
+  box-shadow: 2px 0 5px rgba(0,0,0,0.1);
+}
+
+/* Estado Colapsado (PC) */
+.sidebar.collapsed { width: var(--sidebar-collapsed-width); }
+.sidebar.collapsed .link-text, 
+.sidebar.collapsed .user-info-text { opacity: 0; display: none; pointer-events: none; }
+.sidebar.collapsed .sidebar-header { justify-content: center; padding: 0; }
+.sidebar.collapsed .logo-text { display: none; }
+
+/* Cabecera Sidebar */
+.sidebar-header {
+  height: var(--header-height);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 15px;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.menu-toggle-btn {
+  background: none; border: none; color: white;
+  font-size: 1.4rem; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+}
+
+.logo-text { font-weight: bold; font-size: 1.2rem; margin-left: 10px; }
+
+/* Lista de Menú */
+.menu-items { flex: 1; overflow-y: auto; overflow-x: hidden; padding-top: 10px; }
+
+.menu-link {
+  display: flex; align-items: center; padding: 12px 20px;
+  color: rgba(255,255,255,0.8); text-decoration: none;
+  height: 50px; transition: background 0.2s;
+}
+.menu-link:hover, .menu-link.active {
+  background-color: rgba(255,255,255,0.15); color: white;
+  border-left: 4px solid #64b5f6;
+}
+
+.menu-icon { font-size: 1.3rem; min-width: 30px; display: flex; justify-content: center; }
+.link-text { margin-left: 15px; font-size: 1rem; }
+
+/* Footer Usuario */
+.user-footer {
+  padding: 15px; border-top: 1px solid rgba(255,255,255,0.1);
+  background: rgba(0,0,0,0.1);
+}
+
+/* --- CONTENIDO PRINCIPAL --- */
+.main-content {
+  flex: 1;
+  height: 100vh;
+  overflow-y: auto;
+  padding: 20px;
+  position: relative;
+  width: 100%;
+}
+
+/* --- MÓVIL (< 768px) --- */
+@media (max-width: 768px) {
+  .sidebar {
+    position: fixed; left: -100%; top: 0; bottom: 0; width: 260px;
+  }
+  .sidebar.mobile-open { left: 0; box-shadow: 5px 0 15px rgba(0,0,0,0.5); }
+  
+  .mobile-overlay {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.5); z-index: 90; display: none;
+  }
+  .mobile-overlay.show { display: block; }
+
+  .mobile-fab {
+    position: fixed; bottom: 20px; right: 20px; width: 55px; height: 55px;
+    background-color: var(--primary); color: white; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3); z-index: 1000; border: none; font-size: 1.5rem;
+  }
+}
+@media (min-width: 769px) { .mobile-fab, .mobile-overlay { display: none !important; } }
+
+
+
+/* --- ESTILOS GENERALES DE MÓDULOS --- */
+.module-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.btn-primary {
+  background-color: #0d47a1;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-primary:hover {
+  background-color: #1565c0;
+}
+
+/* --- TABLAS --- */
+.table-container {
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+  overflow: hidden;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th {
+  background-color: #f8f9fa;
+  color: #555;
+  font-weight: 600;
+  text-align: left;
+  padding: 15px;
+  border-bottom: 2px solid #eee;
+}
+
+td {
+  padding: 15px;
+  border-bottom: 1px solid #eee;
+  color: #333;
+}
+
+tr:hover {
+  background-color: #f1f5f9;
+}
+
+.action-btn {
+  margin-right: 10px;
+  cursor: pointer;
+  background: none;
+  border: none;
+  font-size: 1.1rem;
+}
+
+/* --- SELECT DE ESTADOS --- */
+/* Selector de Estado en Tabla (Estilo limpio) */
+.status-select {
+  border: 1px solid rgba(0,0,0,0.1);
+  color: white;
+  padding: 6px 12px;
+  border-radius: 6px; /* Bordes rectos suaves, no redondos */
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  outline: none;
+  width: 100%;
+  text-align: center;
+  appearance: none; /* Quita estilo nativo */
+  box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+  transition: opacity 0.2s;
+}
+
+.status-select:hover { opacity: 0.9; }
+.status-select:focus { box-shadow: 0 0 0 2px rgba(0,0,0,0.2); }
+
+
+
+
+
+
+/* Buscador de Cliente (Dropdown) */
+.search-dropdown {
+  position: absolute;
+  top: 100%; left: 0; right: 0;
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 0 0 8px 8px;
+  max-height: 200px;
+  overflow-y: auto;
+  z-index: 100;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+.search-item { padding: 10px; cursor: pointer; border-bottom: 1px solid #eee; }
+.search-item:hover { background-color: #f5f5f5; color: #0d47a1; }
+
+
+/* Opciones del menú (Colores al desplegar) */
+.status-select option { background-color: white; color: #333; padding: 10px; }
+/* --- MODAL (VENTANA FLOTANTE) --- */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5); /* Fondo oscuro transparente */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000; /* Para que quede encima de todo */
+}
+
+.modal-content {
+  background: white;
+  padding: 25px;
+  border-radius: 10px;
+  width: 90%;
+  max-width: 600px; /* Ancho máximo */
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+  max-height: 90vh; /* Si es muy alta, que tenga scroll */
+  overflow-y: auto;
+}
+
+.modal-title {
+  margin-bottom: 20px;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 10px;
+  color: #0d47a1;
+}
+
+.form-group {
+  margin-bottom: 15px;
+}
+
+.form-label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: 600;
+  color: #333;
+}
+
+.form-input, .form-select, .form-textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  font-family: inherit;
+  /* ✅ FORZAR TEMA CLARO */
+  background-color: #ffffff !important;
+  color: #333 !important;
+  color-scheme: light;
+}
+
+.form-textarea {
+  resize: vertical; /* Permite cambiar alto pero no ancho */
+  min-height: 60px;
+  /* ✅ FORZAR TEMA CLARO */
+  background-color: #ffffff !important;
+  color: #333 !important;
+}
+
+.row {
+  display: flex;
+  gap: 15px;
+}
+
+.col {
+  flex: 1;
+}
+
+/* Botones del modal */
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 20px;
+  padding-top: 15px;
+  border-top: 1px solid #eee;
+}
+
+.btn-cancel {
+  background-color: #757575;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.tag-pagado {
+  background-color: #388e3c;
+  color: white;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  margin-left: 10px;
+}
+
+/* --- FILTROS RÁPIDOS Y MODAL DE PRECIOS --- */
+.filter-bar {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 15px;
+  flex-wrap: wrap;
+}
+
+.filter-pill {
+  padding: 6px 15px;
+  border-radius: 20px;
+  border: 1px solid #ccc;
+  background: white;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-size: 0.9rem;
+  color: #555;
+}
+
+.filter-pill:hover {
+  background: #f0f0f0;
+}
+
+.filter-pill.active {
+  background-color: #0d47a1;
+  color: white;
+  border-color: #0d47a1;
+  font-weight: bold;
+}
+
+.btn-warning {
+  background-color: #f57c00;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.btn-warning:hover { background-color: #ef6c00; }
+
+.acciones-contenedor {
+  display: flex;
+  align-items: center; /* Centrado vertical */
+  gap: 10px; /* Espacio entre iconos y botón */
+  justify-content: flex-end; /* O flex-start según prefieras */
+}
+
+/* --- NUEVOS ESTILOS PARA SELLOS Y FILTROS --- */
+
+/* Filtros de Categorías (Botones Cuadrados) */
+.filter-group {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.filter-btn {
+  padding: 10px 20px;
+  border: 1px solid #ccc;
+  background: white;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  color: #555;
+  transition: all 0.2s;
+  flex: 1;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.filter-btn:hover { background: #f0f0f0; }
+
+.filter-btn.active {
+  background-color: #0d47a1;
+  color: white;
+  border-color: #0d47a1;
+  box-shadow: 0 4px 6px rgba(13, 71, 161, 0.3);
+}
+
+/* Toggle Switch (Si/No) */
+.toggle-container {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  gap: 10px;
+}
+
+.toggle-switch {
+  width: 50px;
+  height: 26px;
+  background-color: #ccc;
+  border-radius: 15px;
+  position: relative;
+  transition: background-color 0.3s;
+}
+
+.toggle-switch.active { background-color: #2196f3; } /* Azul estético */
+.toggle-switch.urgent { background-color: #d32f2f; } /* Rojo Urgencia */
+
+.toggle-circle {
+  width: 20px;
+  height: 20px;
+  background-color: white;
+  border-radius: 50%;
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  transition: transform 0.3s;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+.toggle-switch.active .toggle-circle,
+.toggle-switch.urgent .toggle-circle {
+  transform: translateX(24px);
+}
+
+
+
+
+/* Tabs de Órdenes */
+.tabs-header {
+  display: flex;
+  border-bottom: 2px solid #eee;
+  margin-bottom: 20px;
+}
+
+.tab-btn {
+  padding: 15px 30px;
+  cursor: pointer;
+  font-weight: bold;
+  color: #777;
+  border-bottom: 3px solid transparent;
+  transition: 0.2s;
+}
+
+.tab-btn.active {
+  color: #0d47a1;
+  border-bottom: 3px solid #0d47a1;
+}
+
+/* App.css - Agregados para Órdenes */
+
+/* Filtros de Estado (Pill shapes) */
+.status-filter-container {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 15px;
+}
+
+.status-filter-btn {
+  padding: 6px 12px;
+  border-radius: 20px;
+  border: 1px solid #ddd;
+  background: white;
+  cursor: pointer;
+  font-size: 0.85rem;
+  color: #555;
+  transition: all 0.2s;
+}
+
+.status-filter-btn:hover { background: #f5f5f5; }
+
+.status-filter-btn.active {
+  background: #0d47a1;
+  color: white;
+  border-color: #0d47a1;
+  font-weight: bold;
+}
+
+/* Modal de Confirmación Elegante */
+.confirm-modal {
+  width: 100%;
+  max-width: 400px;
+  text-align: center;
+}
+
+.confirm-icon {
+  font-size: 3rem;
+  color: #f57c00;
+  margin-bottom: 15px;
+}
+
+.confirm-actions {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 25px;
+}
+
+/* App.css - Estilos para Órdenes Modulares */
+
+/* Pestañas del Modal */
+.modal-tabs {
+  display: flex;
+  border-bottom: 1px solid #ddd;
+  margin-bottom: 20px;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+/* Pestaña contenedora */
+.modal-tab {
+  padding: 8px 15px; /* Un poco menos de padding vertical */
+  cursor: pointer;
+  background: #f5f5f5;
+  border: 1px solid #ddd;
+  border-bottom: none;
+  border-radius: 5px 5px 0 0;
+  color: #666;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 10px; /* Separamos más el texto de la X */
+  transition: all 0.2s;
+}
+
+.modal-tab.active {
+  background: white;
+  color: #0d47a1;
+  border-top: 3px solid #0d47a1;
+  border-bottom: 1px solid white;
+  margin-bottom: -1px; /* Para tapar la línea */
+}
+
+.modal-tab-add {
+  background: #e3f2fd;
+  color: #0d47a1;
+  font-size: 1.2rem;
+  padding: 5px 15px;
+}
+
+.modal-tab-add:hover {
+  background: #bbdefb;
+}
+
+/* Botón X de cerrar pestaña (Hitbox corregido) */
+
+/* Botón X de cerrar pestaña (Hitbox corregido y círculo perfecto) */
+.tab-close-btn {
+  background: rgba(0,0,0,0.05);
+  border: none;
+  color: #777;
+  cursor: pointer;
+  font-size: 1rem; /* Tamaño de la X */
+  
+  /* Dimensiones fijas obligatorias */
+  width: 24px;
+  height: 24px;
+  min-width: 24px;  /* Evita que se aplaste horizontalmente */
+  min-height: 24px; /* Evita que se aplaste verticalmente */
+  
+  
+  padding: 0;         /* Elimina relleno interno que deforma */
+  
+  /* Flexbox para centrar la X dentro del círculo */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  
+  /* Evita que el contenedor padre lo deforme */
+  flex-shrink: 0; 
+  
+  transition: all 0.2s;
+  line-height: 1;
+}
+
+.tab-close-btn:hover {
+  background-color: #ef5350;
+  color: white;
+  transform: scale(1.1);
+}
+/* Botón X grande para cerrar el Modal Principal */
+.modal-close-header {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  color: #777;
+  cursor: pointer;
+  padding: 0 5px;
+  line-height: 1;
+}
+.modal-close-header:hover {
+  color: #d32f2f;
+}
+
+
+/* Resumen de ítems en pestaña General */
+.item-summary {
+  background: #f9f9f9;
+  padding: 10px;
+  border-bottom: 1px solid #eee;
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9rem;
+}
+
+
+
+
+/* Filtros de Stock (Botones pequeños) */
+.stock-filters {
+  display: flex;
+  gap: 5px;
+}
+
+.stock-filter-btn {
+  background: transparent;
+  border: 1px solid #ffcc80;
+  color: #e65100;
+  padding: 4px 12px;
+  border-radius: 15px;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-weight: 600;
+}
+
+.stock-filter-btn:hover {
+  background: #fff3e0;
+}
+
+.stock-filter-btn.active {
+  background: #ef6c00;
+  color: white;
+  border-color: #ef6c00;
+  box-shadow: 0 2px 4px rgba(239, 108, 0, 0.3);
+}
+
+
+
+
+
+
+
+/* --- MEJORAS TABLERO STOCK (FINAL) --- */
+
+.stock-warning-container {
+  background-color: #fff;
+  border: 1px solid #ffe0b2;
+  border-left: 5px solid #ff9800;
+  padding: 20px;
+  margin-top: 25px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(255, 152, 0, 0.1);
+}
+
+.stock-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.stock-list {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ITEM STOCK RE-DISEÑADO */
+.stock-item {
+  display: flex;
+  align-items: center;
+  padding: 8px 10px;
+  border-bottom: 1px solid #f5f5f5;
+  font-size: 0.95rem;
+  color: #444;
+  transition: background 0.2s;
+  border-radius: 6px;
+  cursor: pointer; /* Indica que es clickeable */
+}
+
+.stock-item:hover {
+  background-color: #fff8e1; /* Fondo suave al pasar mouse */
+}
+
+.stock-item:last-child {
+  border-bottom: none;
+}
+
+/* Área clickable izquierda (Info + Cantidad) */
+.stock-info-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 12px; /* Espacio entre Nombre y Cantidad */
+  flex: 1;   /* Ocupa todo el espacio disponible */
+}
+
+.stock-name {
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #333;
+}
+
+.stock-code {
+  background: #eee;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  color: #666;
+  font-family: monospace;
+}
+
+.stock-qty {
+  background: #ffebee;
+  color: #c62828;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 0.85rem;
+  font-weight: bold;
+  border: 1px solid #ffcdd2;
+  white-space: nowrap;
+}
+
+/* Botón Eliminar a la derecha */
+.stock-ignore-btn {
+  background: none;
+  border: none;
+  color: #9e9e9e;
+  cursor: pointer;
+  padding: 5px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 10px;
+  transition: all 0.2s;
+}
+
+.stock-ignore-btn:hover {
+  background-color: #ffebee;
+  color: #d32f2f;
+}
+
+/* --- LAYOUT DASHBOARD (INICIO) --- */
+.dashboard-wrapper {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start; /* Evita que se estiren a lo alto */
+  flex-wrap: wrap; /* Responsivo: baja en pantallas chicas */
+}
+
+.dashboard-main {
+  flex: 3; /* Ocupa 75% del ancho */
+  min-width: 0; /* Fix flexbox overflow */
+}
+
+.dashboard-side {
+  flex: 1; /* Ocupa 25% del ancho */
+  min-width: 300px; /* Ancho mínimo para alertas */
+}
+
+/* --- TABLA CON SCROLL (TABLERO) --- */
+.table-scroll-container {
+  max-height: 500px; /* Altura máxima antes de scrollear */
+  overflow-y: auto;  /* Barra deslizable vertical */
+  border-radius: 0 0 8px 8px; /* Bordes redondeados abajo */
+  background: white;
+}
+
+/* Encabezado fijo al scrollear */
+.sticky-header th {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background-color: #f8f9fa; /* Fondo opaco para tapar el contenido */
+  box-shadow: 0 2px 5px rgba(0,0,0,0.05); /* Sombra sutil */
+}
+
+/* Ajuste para el contenedor de alertas stock en sidebar */
+.stock-warning-container.sidebar-mode {
+  margin-top: 0; /* Quitar margen superior en modo columna */
+  border-top: 5px solid #ff9800; /* Borde arriba en vez de costado para variar */
+  border-left: 1px solid #ffe0b2;
+}
+
+
+/* --- TABS SUPERIORES (Estilo Botón Moderno) --- */
+.tabs-container {
+  display: flex;
+  gap: 15px; /* Más espacio entre botones */
+  margin-bottom: 25px;
+  border-bottom: none; /* Eliminamos la línea gris de fondo */
+  padding: 5px; /* Espacio para que no se corte la sombra */
+}
+
+.tab-button {
+  padding: 12px 30px;
+  font-weight: 600;
+  color: #666;
+  background-color: white;
+  border: 1px solid #e0e0e0;
+  border-radius: 50px; /* Bordes totalmente redondeados */
+  cursor: pointer;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  box-shadow: 0 2px 5px rgba(0,0,0,0.05); /* Sombra suave */
+  position: relative;
+  overflow: hidden;
+}
+
+/* Efecto Hover (Levantar un poco) */
+.tab-button:hover {
+  background-color: #f9f9f9;
+  color: #333;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  border-color: #d0d0d0;
+}
+
+/* Estado Activo (Color Sólido) */
+.tab-button.active {
+  background-color: #0d47a1; /* Azul principal */
+  color: white;
+  border-color: #0d47a1;
+  box-shadow: 0 4px 12px rgba(13, 71, 161, 0.3); /* Resplandor azul */
+  transform: translateY(-1px);
+}
+
+/* Ajuste específico para iconos dentro del botón */
+.tab-button svg {
+  font-size: 1.1rem;
+}
+
+/* SweetAlert con z-index alto para aparecer sobre modales */
+.swal-high-zindex {
+  z-index: 9999 !important;
+}
+
+/* ===== ANIMACIÓN MERCADO PAGO - NUEVOS ITEMS ===== */
+@keyframes fadeInRow {
+  0% {
+    opacity: 0;
+    transform: translateY(-10px);
+    background-color: rgba(46, 125, 50, 0.1);
+  }
+  50% {
+    background-color: rgba(46, 125, 50, 0.2);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    background-color: transparent;
+  }
+}
